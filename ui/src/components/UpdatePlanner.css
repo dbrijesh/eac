@@ -1,0 +1,154 @@
+.update-planner {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.planner-form {
+  margin-bottom: 2rem;
+}
+
+.update-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sequence-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #0f172a;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #e2e8f0;
+  font-family: 'Courier New', monospace;
+}
+
+.sequence-step.phase-header {
+  background: transparent;
+  font-weight: 700;
+  color: #3b82f6;
+  font-family: inherit;
+  padding-left: 0;
+}
+
+.sequence-step.phase-title {
+  font-size: 15px;
+  margin-top: 1rem;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: #334155;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.step-text {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.testing-list {
+  list-style: none;
+  padding: 0;
+}
+
+.testing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #0f172a;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.testing-list li svg {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.rollback-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rollback-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #0f172a;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.rollback-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: #f59e0b;
+  color: #0f172a;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.rollback-text {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.affected-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.affected-card {
+  padding: 1rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.affected-card:hover {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.affected-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 0.5rem;
+}
+
+.affected-card p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.affected-card .affected-badges {
+  display: flex;
+  gap: 0.5rem;
+}

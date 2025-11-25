@@ -1,0 +1,180 @@
+# Enterprise Architecture-as-Code (EAaC) Schema Definition
+# Version: 1.0.0
+
+schema_version: "1.0.0"
+name: "EAaC Schema"
+
+# Core Object Types
+object_types:
+  architecture:
+    description: "Root object representing complete enterprise architecture"
+    required_fields:
+      - version
+      - name
+      - domains
+    optional_fields:
+      - metadata
+      - global_constraints
+
+  component:
+    description: "Individual architectural component"
+    required_fields:
+      - id
+      - name
+      - type
+      - framework
+      - version
+    optional_fields:
+      - runtime
+      - runtime_version
+      - region
+      - configuration
+      - dependencies
+      - metadata
+      - constraints
+
+  dependency:
+    description: "Dependency relationship between components"
+    required_fields:
+      - id
+      - type
+    optional_fields:
+      - constraint
+      - criticality
+
+# Supported Domains
+domains:
+  infrastructure:
+    description: "Physical and virtual infrastructure components"
+    component_types:
+      - compute
+      - container-orchestration
+      - networking
+      - storage
+      - load-balancer
+
+  application:
+    description: "Application layer components"
+    component_types:
+      - microservice
+      - api-gateway
+      - frontend-application
+      - mobile-application
+      - data-access-service
+      - infrastructure-service
+
+  data:
+    description: "Data storage and processing"
+    component_types:
+      - relational-database
+      - nosql-database
+      - data-warehouse
+      - message-queue
+      - cache
+      - data-lake
+
+  security:
+    description: "Security and identity management"
+    component_types:
+      - identity-provider
+      - api-security
+      - encryption-service
+      - secrets-manager
+      - firewall
+
+  observability:
+    description: "Monitoring, logging, and tracing"
+    component_types:
+      - metrics-collector
+      - log-aggregator
+      - distributed-tracing
+      - alerting
+      - apm
+
+  workflow:
+    description: "CI/CD and automation"
+    component_types:
+      - cicd-platform
+      - orchestration
+      - automation-framework
+      - artifact-repository
+
+# Dependency Types
+dependency_types:
+  hard:
+    description: "Required dependency - component cannot function without it"
+    propagation: "always"
+
+  soft:
+    description: "Optional dependency - component has reduced functionality"
+    propagation: "conditional"
+
+  deployment:
+    description: "Deployment target dependency"
+    propagation: "infrastructure-only"
+
+  monitoring:
+    description: "Monitoring/observability dependency"
+    propagation: "never"
+
+  configuration:
+    description: "Configuration source dependency"
+    propagation: "conditional"
+
+  backend-routing:
+    description: "API Gateway routing to backend services"
+    propagation: "always"
+
+# Version Constraint Operators
+version_constraints:
+  operators:
+    - "="     # Exact version
+    - ">"     # Greater than
+    - ">="    # Greater than or equal
+    - "<"     # Less than
+    - "<="    # Less than or equal
+    - "^"     # Compatible with (same major version)
+    - "~"     # Approximately equivalent (same minor version)
+
+  formats:
+    - "semantic"    # x.y.z
+    - "major-minor" # x.y
+    - "date-based"  # YYYY.MM.DD
+    - "custom"      # Framework-specific
+
+# Tier Definitions (for 3-tier architecture pattern)
+tier_definitions:
+  presentation:
+    description: "Frontend tier - user interface layer"
+    typical_components:
+      - frontend-application
+      - mobile-application
+      - web-ui
+
+  api-gateway:
+    description: "API Gateway/Edge tier - routing and API management"
+    typical_components:
+      - api-gateway
+      - load-balancer
+
+  application:
+    description: "Business logic tier - application services"
+    typical_components:
+      - microservice
+      - business-logic-service
+      - application-server
+
+  data-access:
+    description: "Data access tier - ORM and connection pooling"
+    typical_components:
+      - data-access-service
+      - orm-layer
+      - connection-pool
+
+  infrastructure:
+    description: "Infrastructure tier - databases and caches"
+    typical_components:
+      - relational-database
+      - nosql-database
+      - cache
+      - message-queue
